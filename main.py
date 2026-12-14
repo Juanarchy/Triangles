@@ -82,9 +82,10 @@ def execute(options):
         W = W(newmesh[:,0],newmesh[:,1])
         HUHV = HUHV(newmesh[:,0],newmesh[:,1])
 
-        B[nodes[ghosts[:,0]][:,-1]]=np.mean(B[nodes[ghosts[:,1]]],axis=1)
-        W[nodes[ghosts[:,0]][:,-1]]=np.mean(W[nodes[ghosts[:,1]]],axis=1)
-        HUHV[nodes[ghosts[:,0]][:,-1]]=np.mean(HUHV[nodes[ghosts[:,1]]],axis=1)
+        B[nodes[ghosts[:,0]]]=np.hstack((np.mean(B[nodes[ghosts[:,1]]],axis=1)[:,None],np.mean(B[nodes[ghosts[:,1]]],axis=1)[:,None],np.mean(B[nodes[ghosts[:,1]]],axis=1)[:,None]))
+        W[nodes[ghosts[:,0]]]=np.hstack((np.mean(W[nodes[ghosts[:,1]]],axis=1)[:,None],np.mean(W[nodes[ghosts[:,1]]],axis=1)[:,None],np.mean(W[nodes[ghosts[:,1]]],axis=1)[:,None]))
+        HUHV[:,0][nodes[ghosts[:,0]]]=np.hstack((np.mean(HUHV[:,0][nodes[ghosts[:,1]]],axis=1)[:,None],np.mean(HUHV[:,0][nodes[ghosts[:,1]]],axis=1)[:,None],np.mean(HUHV[:,0][nodes[ghosts[:,1]]],axis=1)[:,None]))
+        HUHV[:,1][nodes[ghosts[:,0]]]=np.hstack((np.mean(HUHV[:,1][nodes[ghosts[:,1]]],axis=1)[:,None],np.mean(HUHV[:,1][nodes[ghosts[:,1]]],axis=1)[:,None],np.mean(HUHV[:,1][nodes[ghosts[:,1]]],axis=1)[:,None]))
 
     fs.save_all(folder_path,B,options,HUHV,neighs,neighsides,nodes,ghosts,newmesh,W)
 
