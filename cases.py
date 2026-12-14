@@ -1033,7 +1033,9 @@ def wet_dry_showoff(options):
     """
     Builds a noisy rectangular mesh consisting of a flat bottom and a protrusion(/depression? haven't tested if works the other
     way around) in the form of a truncated ellipsoidal cone (flat cap in the form of an ellipse and a straight slope connecting 
-    it with a bigger ellipse on the bottom). Water is 
+    it with a bigger ellipse on the bottom). Water surface is initially positioned at 0 everywhere except to the left of x=x0,
+    where it is positioned at H. This dam break generates a moving bore that covers the "tidal flat" simulating the flooding,
+    which then recedes simulating the ebbing.
 
                                    xmin                   x0                             xmax
                                      |                    |                                |
@@ -1045,7 +1047,7 @@ def wet_dry_showoff(options):
                                      |¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨^\~  B=-d  ~  ~  ~  ~/ ~ ~slope~~| 
                                      |¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨^\  ~  ~  ~  ~  ~  ~' ~  ~ ~     | 
                                      |¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨^\~  ~  ~  ~  ~  ~ '~  ~~   . ---| 
-                                     |¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨^\ ~  ~  ~  ~  ~  ~   ~   /´  <--+--B=h_cap
+                                     |¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨^\ ~  ~  ~  ~  ~  ~  ~ ~  /   <--+--B=h_cap
                                      |¨¨¨¨¨ W=H ¨¨¨¨¨¨¨¨¨¨^\  ~ W=0 ~  ~  ~ |~  ~  |dry cap| 
                                      |¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨^\~  ~  ~  ~  ~  ~| ~  ~  \      |
                                      |¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨^\ ~  ~  ~  ~  ~  ~. ~  ~   ` ---|            
